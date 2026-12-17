@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lanternbox Arcade: free browser games, no download</title>
+<meta name="description" content="Free original browser games you can play instantly on computer, tablet or phone. No download, no sign-up.">
+<meta property="og:title" content="Lanternbox Arcade">
+<meta property="og:description" content="Free original browser games. Play instantly, no download.">
+<meta property="og:image" content="img/og.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏮</text></svg>">
+<style>
+:root{--bg:#120f1f;--card:#1d1932;--ink:#f6f1ff;--dim:#b7aed3;--hot:#ffb347;--line:#2f2850}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 600px at 70% -10%,#3a2360 0,transparent 60%),var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{max-width:1100px;margin:0 auto;padding:48px 20px 24px}
+.logo{font-weight:800;letter-spacing:.02em;font-size:15px;color:var(--hot);text-transform:uppercase}
+h1{font-size:clamp(32px,5vw,54px);line-height:1.05;margin:10px 0 12px;max-width:16ch}
+header p{color:var(--dim);max-width:52ch;margin:0;font-size:18px}
+main{max-width:1100px;margin:0 auto;padding:12px 20px 40px;display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:22px}
+.game{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;color:inherit;transition:transform .15s,border-color .15s}
+.game:hover,.game:focus-visible{transform:translateY(-4px);border-color:var(--hot);outline:none}
+.game img{width:100%;aspect-ratio:800/470;object-fit:cover;display:block;background:#000}
+.body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.game h2{margin:0;font-size:21px}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tags span{font-size:12px;padding:2px 8px;border-radius:99px;background:#2b2548;color:var(--dim)}
+.game p{margin:0;color:var(--dim);flex:1}
+.play{align-self:flex-start;margin-top:6px;background:var(--hot);color:#2a1600;font-weight:700;padding:8px 18px;border-radius:99px}
+footer{max-width:1100px;margin:0 auto;padding:24px 20px 48px;color:var(--dim);font-size:14px;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">🏮 Lanternbox Arcade</div>
+  <h1>Free games you can play right now.</h1>
+  <p>Original browser games for computer, tablet and phone. No download, no sign-up. Your progress saves on your device.</p>
+</header>
+<main>
+  <a class="game" href="games/glowkeeper/">
+    <img src="img/glowkeeper.png" alt="Glowkeeper cover: a lantern spirit glowing in a dark forest" loading="lazy">
+    <div class="body">
+      <h2>Glowkeeper</h2>
+      <div class="tags"><span>Survival</span><span>Roguelite</span><span>8 min runs</span></div>
+      <p>You are the last lantern in a dark forest. Your magic fires on its own: dodge, collect, pick upgrades, and survive until dawn.</p>
+      <span class="play">Play free</span>
+    </div>
+  </a>
+  <a class="game" href="games/cloudhop-critters/">
+    <img src="img/cloudhop-critters.png" alt="Cloudhop Critters cover: a small critter jumping between bright clouds" loading="lazy">
+    <div class="body">
+      <h2>Cloudhop Critters</h2>
+      <div class="tags"><span>Platformer</span><span>All ages</span><span>16 levels</span></div>
+      <p>Hop through four bright worlds, find 3 Sky Gems in every level, and unlock new critter friends with your coins.</p>
+      <span class="play">Play free</span>
+    </div>
+  </a>
+  <a class="game" href="games/scrapyard-drone/">
+    <img src="img/scrapyard-drone.png" alt="Scrapyard Drone cover: a small drone dodging lasers in a junkyard" loading="lazy">
+    <div class="body">
+      <h2>Scrapyard Drone</h2>
+      <div class="tags"><span>Arcade</span><span>Dodge</span><span>Quick play</span></div>
+      <p>Fly a tiny drone through mines, lasers and seekers. Grab scrap with your magnet, chain combos, and buy upgrades.</p>
+      <span class="play">Play free</span>
+    </div>
+  </a>
+</main>
+<footer>
+  Made by Lanternbox. All games are original and free to play. They store your save in your browser only and collect no personal data.
+</footer>
+</body>
+</html>
