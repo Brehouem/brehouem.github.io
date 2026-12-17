@@ -4,71 +4,195 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lanternbox Arcade: free browser games, no download</title>
-<meta name="description" content="Free original browser games you can play instantly on computer, tablet or phone. No download, no sign-up.">
-<meta property="og:title" content="Lanternbox Arcade">
-<meta property="og:description" content="Free original browser games. Play instantly, no download.">
-<meta property="og:image" content="img/og.png">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏮</text></svg>">
+<meta name="description" content="Free original browser games you can play instantly on computer, tablet or phone. No download, no sign-up, progress saves automatically.">
+<meta property="og:title" content="Lanternbox Arcade: free games, play instantly">
+<meta property="og:description" content="Original browser games for computer and phone. No download, no sign-up.">
+<meta property="og:image" content="https://brehouem.github.io/img/glowkeeper-wide.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0e0b1d">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#120f1f;--card:#1d1932;--ink:#f6f1ff;--dim:#b7aed3;--hot:#ffb347;--line:#2f2850}
+:root{--bg:#0e0b1d;--bg2:#171230;--card:#1c1638;--ink:#fbf7ff;--dim:#b9b0d6;--amber:#ffb53d;--amber2:#ff7a3d;--line:rgba(255,255,255,.08)}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(1200px 600px at 70% -10%,#3a2360 0,transparent 60%),var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-header{max-width:1100px;margin:0 auto;padding:48px 20px 24px}
-.logo{font-weight:800;letter-spacing:.02em;font-size:15px;color:var(--hot);text-transform:uppercase}
-h1{font-size:clamp(32px,5vw,54px);line-height:1.05;margin:10px 0 12px;max-width:16ch}
-header p{color:var(--dim);max-width:52ch;margin:0;font-size:18px}
-main{max-width:1100px;margin:0 auto;padding:12px 20px 40px;display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:22px}
-.game{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;color:inherit;transition:transform .15s,border-color .15s}
-.tip{display:inline-block;margin-top:18px;background:#ff5e5b;color:#fff;font-weight:700;padding:10px 20px;border-radius:99px;text-decoration:none}.tip:hover{filter:brightness(1.1)}
-.game:hover,.game:focus-visible{transform:translateY(-4px);border-color:var(--hot);outline:none}
-.game img{width:100%;aspect-ratio:800/470;object-fit:cover;display:block;background:#000}
-.body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
-.game h2{margin:0;font-size:21px}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3,.brand{font-family:Fredoka,Nunito,sans-serif}
+a{color:inherit}
+#sky{position:fixed;inset:0;z-index:-1;width:100%;height:100%;background:radial-gradient(900px 500px at 80% -5%,#3b2370 0,transparent 60%),radial-gradient(700px 500px at -10% 30%,#1d2a63 0,transparent 60%),var(--bg)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+nav{display:flex;align-items:center;justify-content:space-between;padding:20px 0}
+.brand{display:flex;align-items:center;gap:10px;font-size:23px;font-weight:700;text-decoration:none;letter-spacing:.01em}
+.brand img{width:40px;height:40px;filter:drop-shadow(0 0 12px rgba(255,181,61,.6))}
+.brand span{color:var(--amber)}
+.navlinks{display:flex;gap:10px;align-items:center}
+.navlinks a{text-decoration:none;font-weight:800;font-size:15px;padding:9px 16px;border-radius:99px;color:var(--dim)}
+.navlinks a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:800;border-radius:99px;padding:13px 24px;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn-play{background:linear-gradient(135deg,var(--amber),var(--amber2));color:#2a1200;box-shadow:0 8px 30px rgba(255,140,50,.35)}
+.btn-ghost{background:rgba(255,255,255,.07);border:1px solid var(--line);color:var(--ink)}
+.navlinks .tipnav{background:#ff5e5b;color:#fff;white-space:nowrap}
+/* hero */
+.hero{display:grid;grid-template-columns:1fr 1.25fr;gap:44px;align-items:center;padding:34px 0 64px}
+.kicker{display:inline-block;font-weight:800;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);background:rgba(255,181,61,.1);border:1px solid rgba(255,181,61,.25);padding:6px 12px;border-radius:99px}
+.hero h1{font-size:clamp(40px,5.6vw,68px);line-height:1.02;margin:18px 0 16px;font-weight:700}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--amber),#ff8bd0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--dim);font-size:19px;margin:0 0 28px;max-width:44ch}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.stage{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:16/9;box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 1px var(--line);background:#000}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity .9s ease;text-decoration:none}
+.slide.on{opacity:1;z-index:1}
+.slide img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.04);transition:transform 6s ease}
+.slide.on img{transform:scale(1)}
+.slide .cap{position:absolute;left:0;right:0;bottom:0;padding:60px 22px 18px;background:linear-gradient(transparent,rgba(0,0,0,.85));display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.cap h3{margin:0;font-size:26px}
+.cap small{color:#ddd;font-weight:700}
+.cap .go{background:var(--amber);color:#2a1200;font-weight:800;padding:9px 18px;border-radius:99px;white-space:nowrap}
+.dots{position:absolute;top:14px;right:16px;z-index:2;display:flex;gap:6px}
+.dots button{width:10px;height:10px;border-radius:99px;border:0;background:rgba(255,255,255,.45);cursor:pointer;padding:0;transition:width .3s}
+.dots button.on{width:26px;background:var(--amber)}
+/* perks */
+.perks{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:70px}
+.perk{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:flex;gap:12px;align-items:center;font-weight:800}
+.perk i{font-style:normal;font-size:26px}
+.perk small{display:block;color:var(--dim);font-weight:600;font-size:14px}
+/* games */
+.sec-head{display:flex;align-items:end;justify-content:space-between;margin-bottom:22px}
+.sec-head h2{font-size:36px;margin:0}
+.sec-head p{margin:0;color:var(--dim)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:80px}
+.game{position:relative;background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;transition:transform .2s,box-shadow .2s,border-color .2s}
+.game:hover,.game:focus-visible{transform:translateY(-6px);box-shadow:0 22px 50px rgba(0,0,0,.5),0 0 0 2px var(--glow);border-color:transparent;outline:none}
+.thumb{position:relative;aspect-ratio:800/470;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.game:hover .thumb img{transform:scale(1.07)}
+.thumb .playico{position:absolute;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.35);opacity:0;transition:opacity .2s}
+.game:hover .playico{opacity:1}
+.playico span{width:68px;height:68px;border-radius:50%;background:var(--amber);display:grid;place-items:center;font-size:26px;color:#2a1200;box-shadow:0 0 0 8px rgba(255,181,61,.25)}
+.badge{position:absolute;bottom:12px;left:12px;box-shadow:0 4px 12px rgba(0,0,0,.4);font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border-radius:99px;background:#fff;color:#1a1033}
+.badge.new{background:#4ee38b}
+.body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.game h3{margin:0;font-size:24px}
 .tags{display:flex;gap:6px;flex-wrap:wrap}
-.tags span{font-size:12px;padding:2px 8px;border-radius:99px;background:#2b2548;color:var(--dim)}
-.game p{margin:0;color:var(--dim);flex:1}
-.play{align-self:flex-start;margin-top:6px;background:var(--hot);color:#2a1600;font-weight:700;padding:8px 18px;border-radius:99px}
-footer{max-width:1100px;margin:0 auto;padding:24px 20px 48px;color:var(--dim);font-size:14px;border-top:1px solid var(--line)}
+.tags span{font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px;background:rgba(255,255,255,.07);color:var(--dim)}
+.game p{margin:0;color:var(--dim);flex:1;font-size:16px}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:4px}
+.row b{font-size:14px;color:var(--dim);font-weight:700}
+.row .go{background:var(--glow);color:#140b26;font-weight:800;padding:8px 18px;border-radius:99px;font-size:15px}
+/* support */
+.support{position:relative;overflow:hidden;border-radius:26px;padding:44px;margin-bottom:70px;background:linear-gradient(135deg,#2a1752,#3d1d4f 55%,#5a2337);border:1px solid var(--line);display:grid;grid-template-columns:1.4fr 1fr;gap:30px;align-items:center}
+.support h2{font-size:34px;margin:0 0 10px}
+.support p{color:#e2d8f5;margin:0}
+.support .side{text-align:right}
+.btn-tip{background:#ff5e5b;color:#fff;font-size:18px;padding:15px 28px;box-shadow:0 10px 30px rgba(255,94,91,.4)}
+.support .glowball{position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(255,181,61,.45),transparent 70%)}
+footer{border-top:1px solid var(--line);padding:28px 0 44px;color:var(--dim);font-size:15px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer a{color:var(--amber)}
+@media (max-width:900px){.hero{grid-template-columns:1fr;gap:30px;padding-top:14px}.grid{grid-template-columns:1fr 1fr}.perks{grid-template-columns:1fr 1fr}.support{grid-template-columns:1fr;padding:30px}.support .side{text-align:left}}
+@media (max-width:600px){.grid{grid-template-columns:1fr}.navlinks a:not(.tipnav){display:none}.sec-head{flex-direction:column;align-items:flex-start;gap:6px}.cap h3{font-size:20px}.perk{padding:12px}.brand{font-size:19px}.brand img{width:32px;height:32px}.navlinks .tipnav{padding:8px 13px}.perk small{font-size:13px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<header>
-  <div class="logo">🏮 Lanternbox Arcade</div>
-  <h1>Free games you can play right now.</h1>
-  <p>Original browser games for computer, tablet and phone. No download, no sign-up. Your progress saves on your device.</p>
-  <a class="tip" href="https://ko-fi.com/lanternbox" target="_blank" rel="noopener">☕ Like the games? Leave a tip</a>
-</header>
-<main>
-  <a class="game" href="games/glowkeeper/">
-    <img src="img/glowkeeper.png" alt="Glowkeeper cover: a lantern spirit glowing in a dark forest" loading="lazy">
-    <div class="body">
-      <h2>Glowkeeper</h2>
-      <div class="tags"><span>Survival</span><span>Roguelite</span><span>8 min runs</span></div>
-      <p>You are the last lantern in a dark forest. Your magic fires on its own: dodge, collect, pick upgrades, and survive until dawn.</p>
-      <span class="play">Play free</span>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="wrap">
+  <nav>
+    <a class="brand" href="./"><img src="img/logo.svg" alt="">Lanternbox <span>Arcade</span></a>
+    <div class="navlinks">
+      <a href="#games">Games</a>
+      <a class="tipnav" href="https://ko-fi.com/lanternbox" target="_blank" rel="noopener">☕ Support</a>
     </div>
-  </a>
-  <a class="game" href="games/cloudhop-critters/">
-    <img src="img/cloudhop-critters.png" alt="Cloudhop Critters cover: a small critter jumping between bright clouds" loading="lazy">
-    <div class="body">
-      <h2>Cloudhop Critters</h2>
-      <div class="tags"><span>Platformer</span><span>All ages</span><span>16 levels</span></div>
-      <p>Hop through four bright worlds, find 3 Sky Gems in every level, and unlock new critter friends with your coins.</p>
-      <span class="play">Play free</span>
+  </nav>
+
+  <section class="hero">
+    <div>
+      <span class="kicker">✦ Free · No download</span>
+      <h1>Games that <em>glow</em>. Play them right now.</h1>
+      <p>Original browser games made for quick fun on your computer, tablet or phone. No sign-up, no installs, and your progress saves by itself.</p>
+      <div class="cta">
+        <a class="btn btn-play" id="heroPlay" href="games/glowkeeper/">▶ Play Glowkeeper</a>
+        <a class="btn btn-ghost" href="#games">Browse all games</a>
+      </div>
     </div>
-  </a>
-  <a class="game" href="games/scrapyard-drone/">
-    <img src="img/scrapyard-drone.png" alt="Scrapyard Drone cover: a small drone dodging lasers in a junkyard" loading="lazy">
-    <div class="body">
-      <h2>Scrapyard Drone</h2>
-      <div class="tags"><span>Arcade</span><span>Dodge</span><span>Quick play</span></div>
-      <p>Fly a tiny drone through mines, lasers and seekers. Grab scrap with your magnet, chain combos, and buy upgrades.</p>
-      <span class="play">Play free</span>
+    <div class="stage" id="stage">
+      <div class="dots" id="dots"></div>
+      <a class="slide on" href="games/glowkeeper/" data-name="Glowkeeper"><img src="img/glowkeeper-wide.jpg" alt="Glowkeeper: a lantern spirit fighting shadows in a dark forest"><div class="cap"><div><small>Survival roguelite</small><h3>Glowkeeper</h3></div><span class="go">Play ▶</span></div></a>
+      <a class="slide" href="games/cloudhop-critters/" data-name="Cloudhop Critters"><img src="img/cloudhop-critters-wide.jpg" alt="Cloudhop Critters: a cute critter hopping over bright clouds" loading="lazy"><div class="cap"><div><small>Platformer · All ages</small><h3>Cloudhop Critters</h3></div><span class="go">Play ▶</span></div></a>
+      <a class="slide" href="games/scrapyard-drone/" data-name="Scrapyard Drone"><img src="img/scrapyard-drone-wide.jpg" alt="Scrapyard Drone: a tiny drone dodging mines and lasers" loading="lazy"><div class="cap"><div><small>Arcade · Quick play</small><h3>Scrapyard Drone</h3></div><span class="go">Play ▶</span></div></a>
     </div>
-  </a>
-</main>
-<footer>
-  Made by Lanternbox. All games are original and free to play. They store your save in your browser only and collect no personal data. Enjoying them? <a href="https://ko-fi.com/lanternbox" target="_blank" rel="noopener" style="color:#ffb347">Support new games on Ko-fi</a>.
-</footer>
+  </section>
+
+  <section class="perks">
+    <div class="perk"><i>⚡</i><div>Instant play<small>Loads in seconds</small></div></div>
+    <div class="perk"><i>📱</i><div>Phone &amp; PC<small>Touch or keyboard</small></div></div>
+    <div class="perk"><i>💾</i><div>Auto-save<small>Pick up where you left off</small></div></div>
+    <div class="perk"><i>🎁</i><div>Always free<small>No sign-up, ever</small></div></div>
+  </section>
+
+  <section id="games">
+    <div class="sec-head"><h2>All games</h2><p>New games added regularly.</p></div>
+    <div class="grid">
+      <a class="game" href="games/glowkeeper/" style="--glow:#ffb53d">
+        <div class="thumb"><img src="img/glowkeeper.jpg" alt="Glowkeeper cover" loading="lazy"><span class="badge">Popular</span><div class="playico"><span>▶</span></div></div>
+        <div class="body">
+          <h3>Glowkeeper</h3>
+          <div class="tags"><span>Survival</span><span>Roguelite</span><span>Upgrades</span></div>
+          <p>You're the last lantern in a dark forest. Your magic fires by itself: dodge, power up and survive until dawn.</p>
+          <div class="row"><b>⏱ 8-min runs</b><span class="go">Play free</span></div>
+        </div>
+      </a>
+      <a class="game" href="games/cloudhop-critters/" style="--glow:#5fd4ff">
+        <div class="thumb"><img src="img/cloudhop-critters.jpg" alt="Cloudhop Critters cover" loading="lazy"><span class="badge new">New</span><div class="playico"><span>▶</span></div></div>
+        <div class="body">
+          <h3>Cloudhop Critters</h3>
+          <div class="tags"><span>Platformer</span><span>All ages</span><span>16 levels</span></div>
+          <p>Hop through four bright worlds, find 3 Sky Gems in every level, and unlock new critter friends.</p>
+          <div class="row"><b>👪 Great for kids</b><span class="go">Play free</span></div>
+        </div>
+      </a>
+      <a class="game" href="games/scrapyard-drone/" style="--glow:#7dffb0">
+        <div class="thumb"><img src="img/scrapyard-drone.jpg" alt="Scrapyard Drone cover" loading="lazy"><div class="playico"><span>▶</span></div></div>
+        <div class="body">
+          <h3>Scrapyard Drone</h3>
+          <div class="tags"><span>Arcade</span><span>Dodge</span><span>High score</span></div>
+          <p>Fly a tiny drone through mines, lasers and seekers. Magnet up scrap, chain combos and buy upgrades.</p>
+          <div class="row"><b>⚡ Quick play</b><span class="go">Play free</span></div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <section class="support">
+    <div class="glowball"></div>
+    <div>
+      <h2>Like the games? Keep the lanterns lit.</h2>
+      <p>Every game here is free with no ads. If you're having fun, a small tip helps us build the next one.</p>
+    </div>
+    <div class="side"><a class="btn btn-tip" href="https://ko-fi.com/lanternbox" target="_blank" rel="noopener">☕ Leave a tip on Ko-fi</a></div>
+  </section>
+
+  <footer>
+    <div>© 2026 Lanternbox Arcade. All games are original.</div>
+    <div>No accounts, no tracking. Saves stay in your browser. <a href="https://ko-fi.com/lanternbox" target="_blank" rel="noopener">Support us</a></div>
+  </footer>
+</div>
+<script>
+// floating lanterns background
+(()=>{const c=document.getElementById('sky'),x=c.getContext('2d');let w,h,L=[];const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function size(){w=c.width=innerWidth;h=c.height=innerHeight;L=Array.from({length:Math.round(w*h/38000)},()=>({x:Math.random()*w,y:Math.random()*h,r:1+Math.random()*2.6,s:.1+Math.random()*.35,p:Math.random()*6.28,hue:30+Math.random()*25}))}
+function draw(t){x.clearRect(0,0,w,h);for(const l of L){if(!still){l.y-=l.s;l.x+=Math.sin(t/2000+l.p)*.15;if(l.y<-10){l.y=h+10;l.x=Math.random()*w}}
+const a=.35+.3*Math.sin(t/700+l.p),g=x.createRadialGradient(l.x,l.y,0,l.x,l.y,l.r*6);g.addColorStop(0,`hsla(${l.hue},100%,70%,${a})`);g.addColorStop(1,'transparent');x.fillStyle=g;x.beginPath();x.arc(l.x,l.y,l.r*6,0,7);x.fill()}
+if(!still)requestAnimationFrame(draw)}
+addEventListener('resize',size);size();requestAnimationFrame(draw)})();
+// hero carousel
+(()=>{const s=[...document.querySelectorAll('.slide')],d=document.getElementById('dots'),hp=document.getElementById('heroPlay');let i=0,tm;
+s.forEach((_,k)=>{const b=document.createElement('button');b.setAttribute('aria-label','Show '+s[k].dataset.name);b.onclick=()=>{go(k);reset()};d.appendChild(b)});
+function go(k){s[i].classList.remove('on');d.children[i].classList.remove('on');i=k;s[i].classList.add('on');d.children[i].classList.add('on');hp.href=s[i].getAttribute('href');hp.textContent='▶ Play '+s[i].dataset.name}
+function reset(){clearInterval(tm);tm=setInterval(()=>go((i+1)%s.length),5000)}
+go(0);reset()})();
+</script>
 </body>
 </html>
