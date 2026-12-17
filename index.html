@@ -82,6 +82,11 @@ nav{display:flex;align-items:center;justify-content:space-between;padding:20px 0
 .row{display:flex;justify-content:space-between;align-items:center;margin-top:4px}
 .row b{font-size:14px;color:var(--dim);font-weight:700}
 .row .go{background:var(--glow);color:#140b26;font-weight:800;padding:8px 18px;border-radius:99px;font-size:15px}
+.rgrid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:70px}
+.rcard{display:flex;flex-direction:column;gap:6px;text-decoration:none;padding:22px 24px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid var(--line);transition:border-color .2s,transform .2s}
+.rcard:hover{border-color:var(--amber);transform:translateY(-3px)}
+.rcard b{font-family:Fredoka,sans-serif;font-size:21px}.rcard span{color:var(--dim)}.rcard em{font-style:normal;font-weight:800;color:var(--amber)}
+@media (max-width:700px){.rgrid{grid-template-columns:1fr}}
 /* support */
 .support{position:relative;overflow:hidden;border-radius:26px;padding:44px;margin-bottom:70px;background:linear-gradient(135deg,#2a1752,#3d1d4f 55%,#5a2337);border:1px solid var(--line);display:grid;grid-template-columns:1.4fr 1fr;gap:30px;align-items:center}
 .support h2{font-size:34px;margin:0 0 10px}
@@ -162,6 +167,14 @@ footer a{color:var(--amber)}
           <div class="row"><b>⚡ Quick play</b><span class="go">Play free</span></div>
         </div>
       </a>
+    </div>
+  </section>
+
+  <section class="roblox">
+    <div class="sec-head"><h2>For Roblox creators</h2><p>Tools we sell on the Roblox Creator Store.</p></div>
+    <div class="rgrid">
+      <a class="rcard" href="https://create.roblox.com/store/asset/93325910827896" target="_blank" rel="noopener"><b>StageForge: Obby Builder Toolkit</b><span>Studio plugin: numbered checkpoints in one click, 6 ready hazards, test from any stage.</span><em>$4.99 on Creator Store →</em></a>
+      <a class="rcard" href="https://create.roblox.com/store/asset/70838029928378" target="_blank" rel="noopener"><b>TycoonForge: Secure Tycoon Kit</b><span>Ready-to-edit tycoon with saving, rebirths, droppers and exploit-safe buttons.</span><em>$5.99 on Creator Store →</em></a>
     </div>
   </section>
 
