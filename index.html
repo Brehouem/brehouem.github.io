@@ -122,6 +122,7 @@ footer a{color:var(--amber)}
       <div class="cta">
         <a class="btn btn-play" id="heroPlay" href="games/glowkeeper/">▶ Play Glowkeeper</a>
         <a class="btn btn-ghost" href="#games">Browse all games</a>
+        <button class="btn btn-ghost" id="shareBtn" type="button" style="cursor:pointer;font:inherit;font-weight:800">🔗 Share with a friend</button>
       </div>
     </div>
     <div class="stage" id="stage">
@@ -202,6 +203,9 @@ function draw(t){x.clearRect(0,0,w,h);for(const l of L){if(!still){l.y-=l.s;l.x+
 const a=.35+.3*Math.sin(t/700+l.p),g=x.createRadialGradient(l.x,l.y,0,l.x,l.y,l.r*6);g.addColorStop(0,`hsla(${l.hue},100%,70%,${a})`);g.addColorStop(1,'transparent');x.fillStyle=g;x.beginPath();x.arc(l.x,l.y,l.r*6,0,7);x.fill()}
 if(!still)requestAnimationFrame(draw)}
 addEventListener('resize',size);size();requestAnimationFrame(draw)})();
+// share button
+(()=>{const b=document.getElementById('shareBtn');const url='https://brehouem.github.io/';const t=b.textContent;
+b.onclick=async()=>{try{if(navigator.share){await navigator.share({title:'Lanternbox Arcade',text:'Free games you can play right now, no download:',url});return}await navigator.clipboard.writeText(url);b.textContent='✓ Link copied!';setTimeout(()=>b.textContent=t,2000)}catch(e){}}})();
 // hero carousel
 (()=>{const s=[...document.querySelectorAll('.slide')],d=document.getElementById('dots'),hp=document.getElementById('heroPlay');let i=0,tm;
 s.forEach((_,k)=>{const b=document.createElement('button');b.setAttribute('aria-label','Show '+s[k].dataset.name);b.onclick=()=>{go(k);reset()};d.appendChild(b)});
